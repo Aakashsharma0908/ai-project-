@@ -212,11 +212,11 @@ def stage_captions(segs, ev, end):
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
             "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
             # Krishna: warm cream
-            "Style: Cap,Noto Sans Devanagari,46,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,"
-            "0,0,1,0.6,2.2,2,160,160,78,1\n"
+            "Style: Cap,Noto Sans Devanagari,46,&H00D5E8F2,&H00D5E8F2,&H00000000,&H60000000,0,0,0,0,100,100,"
+            "0,0,1,0.9,3.0,2,160,160,78,1\n"
             # the man's inner voice: cooler grey-blue, a touch smaller
-            "Style: Man,Noto Sans Devanagari,43,&H00E6D8C8,&H00E6D8C8,&H00000000,&H96000000,0,0,0,0,100,100,"
-            "0,0,1,0.6,2.2,2,160,160,78,1\n"
+            "Style: Man,Noto Sans Devanagari,43,&H00E6D8C8,&H00E6D8C8,&H00000000,&H60000000,0,0,0,0,100,100,"
+            "0,0,1,0.9,3.0,2,160,160,78,1\n"
             # Sanskrit: gold serif
             "Style: Shloka,Noto Serif Devanagari,54,&H005CB8E0,&H005CB8E0,&H00000000,&H96000000,1,0,0,0,100,100,"
             "0,0,1,0.6,2.6,2,120,120,84,1\n"
