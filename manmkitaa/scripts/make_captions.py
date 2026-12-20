@@ -79,8 +79,7 @@ for a, b, text in events:
 edl = json.load(open("build/edl.json"))
 o, T = edl["end"], edl["total"]
 TAGLINE = "मन की हर तह में, थोड़ा सुकून।"
-for st, a, txt, y in [("Brand", 1.4, "मन की तह", 680), ("BrandSub", 1.8, "MAN KI TEH", 752),
-                      ("Tag", 2.6, TAGLINE, 830)]:
+for st, a, txt, y in [("Brand", 1.4, "मन की तह", 680), ("Tag", 2.4, TAGLINE, 770)]:
     ass += (f"Dialogue: 1,{ass_t(o + a)},{ass_t(T - 0.2)},{st},,0,0,0,,"
             f"{{\\pos(560,{y})\\fad(900,1000)}}{txt}\n")
 os.makedirs("build", exist_ok=True)
