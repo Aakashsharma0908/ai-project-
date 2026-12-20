@@ -65,10 +65,10 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Brand,Noto Serif Devanagari,78,&H0060B8DC,&H0060B8DC,&H00000000,&H96000000,1,0,0,0,100,100,1,0,1,0,2,5,0,0,0,1
-Style: BrandSub,Noto Serif,26,&H00A9D2E6,&H00A9D2E6,&H00000000,&H96000000,0,0,0,0,100,100,9,0,1,0,1.5,5,0,0,0,1
-Style: Tag,Noto Sans Devanagari,38,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,0.5,0,1,0,2,5,0,0,0,1
-Style: Cap,Noto Sans Devanagari,46,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,0.5,0,1,0.6,2.2,2,160,160,78,1
+Style: Brand,Noto Serif Devanagari,78,&H0060B8DC,&H0060B8DC,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,0,2,5,0,0,0,1
+Style: BrandSub,Noto Serif,26,&H00A9D2E6,&H00A9D2E6,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,0,1.5,5,0,0,0,1
+Style: Tag,Noto Sans Devanagari,38,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,0,2,5,0,0,0,1
+Style: Cap,Noto Sans Devanagari,46,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,0.6,2.2,2,160,160,78,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

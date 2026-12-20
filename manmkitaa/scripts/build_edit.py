@@ -171,7 +171,7 @@ def main():
     fc.append(f"[{n+1}:v]format=rgba,fade=t=in:st=0:d=0.7:alpha=1,"
               f"fade=t=out:st=1.8:d=0.8:alpha=1,setpts=PTS+{intro_t}/TB[lg]")
     fc.append(f"[cut][lg]overlay=x=(W-w)/2:y=(H-h)/2-60:eof_action=pass,"
-              f"subtitles=build/captions.ass:fontsdir=/usr/share/fonts/truetype/noto,"
+              f"ass=build/captions.ass:shaping=complex:fontsdir=/usr/share/fonts/truetype/noto,"
               f"trim=duration={total:.3f},format=yuv420p[v]")
     cmd = ["ffmpeg", "-v", "error", "-y"]
     for p in segs + [outro]:
