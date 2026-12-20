@@ -29,7 +29,7 @@ def ff(*a):
 
 
 # per-shot horizontal framing (centre as a fraction of width): fixed, or a slow pan (from, to)
-FRAME = {1: 0.45, 2: (0.44, 0.62), 3: 0.50, 4: 0.45, 5: 0.55, 6: (0.62, 0.44), 7: 0.42, 8: 0.45,
+FRAME = {1: 0.45, 2: (0.43, 0.54), 3: 0.50, 4: 0.45, 5: 0.55, 6: (0.62, 0.44), 7: 0.42, 8: 0.45,
          9: 0.55, 10: 0.37, 11: 0.53, 12: 0.42, 13: 0.50, 14: 0.45, 15: 0.60, 16: (0.28, 0.58),
          17: 0.38, 18: 0.50}
 
@@ -121,17 +121,17 @@ def short_captions(sh, total, path):
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
             "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            "Style: Cap,Noto Sans Devanagari,60,&H00D5E8F2,&H00D5E8F2,&H00000000,&H70000000,0,0,0,0,100,100,"
+            "Style: Cap,Noto Sans Devanagari,68,&H00D5E8F2,&H00D5E8F2,&H00000000,&H70000000,0,0,0,0,100,100,"
             "0,0,1,1.2,3.5,2,90,90,560,1\n"
-            "Style: Man,Noto Sans Devanagari,57,&H00E6D8C8,&H00E6D8C8,&H00000000,&H70000000,0,0,0,0,100,100,"
+            "Style: Man,Noto Sans Devanagari,64,&H00E6D8C8,&H00E6D8C8,&H00000000,&H70000000,0,0,0,0,100,100,"
             "0,0,1,1.2,3.5,2,90,90,560,1\n"
-            "Style: Shloka,Noto Serif Devanagari,64,&H005CB8E0,&H005CB8E0,&H00000000,&H96000000,1,0,0,0,100,"
+            "Style: Shloka,Noto Serif Devanagari,68,&H005CB8E0,&H005CB8E0,&H00000000,&H96000000,1,0,0,0,100,"
             "100,0,0,1,0.8,3.0,2,80,80,560,1\n"
-            "Style: Tag,Noto Sans Devanagari,44,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,"
+            "Style: Tag,Noto Sans Devanagari,50,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,"
             "0,0,1,0.8,2.5,8,80,80,330,1\n"
-            "Style: Card,Noto Serif Devanagari,66,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,1,0,0,0,100,"
+            "Style: Card,Noto Serif Devanagari,86,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,1,0,0,0,100,"
             "100,0,0,1,0,2.5,5,60,60,0,1\n"
-            "Style: Card2,Noto Sans Devanagari,48,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,"
+            "Style: Card2,Noto Sans Devanagari,60,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,"
             "100,0,0,1,0,2.2,5,60,60,0,1\n\n[Events]\n"
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     # map master time -> short time through the video pieces
@@ -152,8 +152,8 @@ def short_captions(sh, total, path):
                 break
     body += f"Dialogue: 1,{ts(0.25)},{ts(4.2)},Tag,,0,0,0,,{{\\fad(500,700)}}{sh['tag']}\n"
     l1, l2 = [c.replace("{g}", GOLD).replace("{/g}", CREAM) for c in sh["card"]]
-    body += f"Dialogue: 1,{ts(card_t + 0.5)},{ts(total)},Card2,,0,0,0,,{{\\pos(540,1070)\\fad(600,0)}}{l1}\n"
-    body += f"Dialogue: 1,{ts(card_t + 0.9)},{ts(total)},Card,,0,0,0,,{{\\pos(540,1160)\\fad(600,0)}}{l2}\n"
+    body += f"Dialogue: 1,{ts(card_t + 0.5)},{ts(total)},Card2,,0,0,0,,{{\\pos(540,1060)\\fad(600,0)}}{l1}\n"
+    body += f"Dialogue: 1,{ts(card_t + 0.9)},{ts(total)},Card,,0,0,0,,{{\\pos(540,1170)\\fad(600,0)}}{l2}\n"
     open(path, "w", encoding="utf-8").write(body and head + body)
 
 
@@ -216,11 +216,11 @@ def build_short(sh, film):
     fc.append(f"[{nv}:v]format=rgba,fade=t=in:st=0:d=0.9:alpha=1,setpts=PTS+{card_t + 0.2:.3f}/TB[lg]")
     fc.append("[p1][lg]overlay=x=(W-w)/2:y=760-h/2:eof_action=pass[p2]")
     fc.append(f"[p2]ass={ass}:shaping=complex:fontsdir=/usr/share/fonts/truetype/noto,"
-              f"vignette=angle=0.38,noise=c0s=5:c0f=t,fade=t=in:d=0.3,"
+              f"vignette=angle=0.38,noise=c0s=3:c0f=t,fade=t=in:d=0.3,"
               f"fade=t=out:st={total - 0.6:.3f}:d=0.6,trim=duration={total:.3f},format=yuv420p[v]")
     cmd += ["-loop", "1", "-t", "3.4", "-i", logo, "-i", an,
             "-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{nv + 1}:a",
-            "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-profile:v", "high", "-r", str(FPS),
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", "-t", f"{total:.3f}",
             "-movflags", "+faststart", sh["out"]]
     run(cmd)
