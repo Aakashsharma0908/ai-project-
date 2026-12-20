@@ -65,6 +65,9 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Brand,Noto Serif Devanagari,78,&H0060B8DC,&H0060B8DC,&H00000000,&H96000000,1,0,0,0,100,100,1,0,1,0,2,5,0,0,0,1
+Style: BrandSub,Noto Serif,26,&H00A9D2E6,&H00A9D2E6,&H00000000,&H96000000,0,0,0,0,100,100,9,0,1,0,1.5,5,0,0,0,1
+Style: Tag,Noto Sans Devanagari,38,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,0.5,0,1,0,2,5,0,0,0,1
 Style: Cap,Noto Sans Devanagari,46,&H00D5E8F2,&H00D5E8F2,&H00000000,&H96000000,0,0,0,0,100,100,0.5,0,1,0.6,2.2,2,160,160,78,1
 
 [Events]
@@ -72,6 +75,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 for a, b, text in events:
     ass += f"Dialogue: 0,{ass_t(a)},{ass_t(b)},Cap,,0,0,0,,{{\\fad(350,350)\\blur0.6}}{text}\n"
+# outro card text (left third; the right side stays clear for YouTube end-screen elements)
+edl = json.load(open("build/edl.json"))
+o, T = edl["end"], edl["total"]
+TAGLINE = "मन की हर तह में, थोड़ा सुकून।"
+for st, a, txt, y in [("Brand", 1.4, "मन की तह", 680), ("BrandSub", 1.8, "MAN KI TEH", 752),
+                      ("Tag", 2.6, TAGLINE, 830)]:
+    ass += (f"Dialogue: 1,{ass_t(o + a)},{ass_t(T - 0.2)},{st},,0,0,0,,"
+            f"{{\\pos(560,{y})\\fad(900,1000)}}{txt}\n")
 os.makedirs("build", exist_ok=True)
 open("build/captions.ass", "w").write(ass)
 
