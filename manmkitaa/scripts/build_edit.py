@@ -16,7 +16,8 @@ FPS, W, H = 24, 1920, 1080
 TAIL = 3.0                      # hold after the final word
 OUTRO = 9.0                     # brand end card (YouTube end-screen space on the right)
 INTRO_LOGO_T = None             # set in plan(): in the pause after line 1
-OUT = "Samatva_draft_v2.mp4"
+OUT = os.environ.get("OUT", "Samatva_draft_v3.mp4")
+AUDIO = os.environ.get("AUDIO", "audio/mix_v3.wav")
 
 # grade presets -------------------------------------------------------------
 # "indigo": nature clips that are already cool; nudge toward the Krishna look.
@@ -175,7 +176,7 @@ def main():
     cmd = ["ffmpeg", "-v", "error", "-y"]
     for p in segs + [outro]:
         cmd += ["-i", p]
-    cmd += ["-loop", "1", "-t", "2.6", "-i", "build/logo_220.png", "-i", "audio/mix_v2.wav",
+    cmd += ["-loop", "1", "-t", "2.6", "-i", "build/logo_220.png", "-i", AUDIO,
             "-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{n+2}:a",
             "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", str(FPS),
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", "-ar", "48000",

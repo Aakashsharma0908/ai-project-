@@ -60,12 +60,24 @@ def to_level(x, target, ref=None):
 
 vo = fit(load("audio/vo_divine_B.wav"))
 
-music = load("raw/audio/bloom_and_decay_poetri.mp3")
-music = to_level(music, -28.0, ref=music[20 * SR: 120 * SR])     # level on the full body
+# MUSIC=bloom (v2) | bansuri (v3, default) | tarana
+TRACKS = {  # file, start offset (s), tanpura pitch ratio or None
+    "bloom":   ("raw/audio/bloom_and_decay_poetri.mp3", 0.0, 0.8909),   # Bb major; tanpura C->Bb
+    "bansuri": ("raw/audio/bansuri_flute_poshpony.mp3", 0.0, None),     # E minor, solo flute
+    "tarana":  ("raw/audio/tarana_raga_boopul.mp3", 0.0, 1.0),          # F major
+}
+CHOICE = os.environ.get("MUSIC", "bansuri")
+OUTWAV = os.environ.get("OUTWAV", "audio/mix_v3.wav")
+mfile, moff, tshift = TRACKS[CHOICE]
+music = load(mfile)[int(moff * SR):]
+music = to_level(music, -28.0, ref=music[: int(TOTAL * SR)])
 music = fit(music)
 
-drone = load("raw/audio/tanpura_sankalp.wav", "rubberband=pitch=0.8909:pitchq=quality")
-drone = to_level(fit(drone[5 * SR:]), -37.0)
+if tshift:
+    drone = load("raw/audio/tanpura_sankalp.wav", f"rubberband=pitch={tshift}:pitchq=quality")
+    drone = to_level(fit(drone[5 * SR:]), -37.0)
+else:                                  # the bansuri track carries its own drone
+    drone = np.zeros((N, 2))
 
 bell = load("raw/audio/bell_daitokuji_nahmandub.wav")
 bell_intro = place(bell, INTRO_T - 0.05, 0)
@@ -94,6 +106,6 @@ a = np.abs(mix); over = a > knee
 mix[over] = np.sign(mix[over]) * (knee + (ceil - knee) * np.tanh((a[over] - knee) / (ceil - knee)))
 mix = np.clip(mix, -0.98, 0.98)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
-                "-c:a", "pcm_s24le", "audio/mix_v2.wav"], input=mix.astype(np.float32).tobytes(), check=True)
+                "-c:a", "pcm_s24le", OUTWAV], input=mix.astype(np.float32).tobytes(), check=True)
 I2, P2 = lufs(mix)
-print(f"mix_v2.wav  {TOTAL:.2f}s  {I2:.1f} LUFS  peak {P2:.1f} dBFS")
+print(f"{OUTWAV} [{CHOICE}]  {TOTAL:.2f}s  {I2:.1f} LUFS  peak {P2:.1f} dBFS")
