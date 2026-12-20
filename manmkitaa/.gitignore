@@ -3,3 +3,4 @@ build/
 *.mp4
 audio/mix_*.wav
 audio/vo_divine_*.wav
+__pycache__/
