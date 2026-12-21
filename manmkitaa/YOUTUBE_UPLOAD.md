@@ -6,8 +6,9 @@
 
 ## 1. पूरी video (`Samatva_v4_4K_send.mp4`, 2:19)
 
-**Thumbnail:** `thumbnails/Samatva_thumb_A.jpg` (मुख्य)
-दूसरा विकल्प: `thumbnails/Samatva_thumb_B.jpg`
+**Thumbnail:** `thumbnails/Samatva_thumb_A.jpg` (मुख्य: आदमी और चुप फ़ोन, "दिल किसने तोड़ा?")
+दूसरा विकल्प: `thumbnails/Samatva_thumb_B.jpg` (चमकती गीता, "हिसाब रखना छोड़ दो")
+दोनों में श्री कृष्ण नहीं दिखते। उनका आना video में surprise रहेगा।
 YouTube Studio के "Test & compare" में दोनों डाल सकते हो।
 
 ### Title (इनमें से एक चुनो)
@@ -54,8 +55,8 @@ Subscribe करें: @ManKiTeh
 🎵 Music & Sound
 "Bansuri Flute" – poshpony (Pixabay)
 "Gentle Bloom" – olele44 (Pixabay)
-"electronic tanpura 3" – sankalp (freesound.org/s/155500) [LICENCE]
-"bell at daitokuji temple, kyoto" – nahmandub (freesound.org/s/131348) [LICENCE]
+"electronic tanpura 3" by sankalp – freesound.org/s/155500 – licensed under CC BY 4.0
+"bell at daitokuji temple, kyoto" – nahmandub (freesound.org, CC0)
 Sound effects: Pixabay
 
 🎙️ Voice: AI voices by ElevenLabs
@@ -108,7 +109,7 @@ Upload करते समय "Related video" में पूरी video च�
 
 ## 3. Short 2 – "श्री कृष्ण का उत्तर" (`Samatva_Short2_Uttar.mp4`, 58s)
 
-**Cover:** श्री कृष्ण का close-up चुनो (लगभग 0:08 पर)।
+**Cover:** आदमी वाला frame चुनो (लगभग 0:01 पर), ताकि श्री कृष्ण video में ही दिखें।
 
 ### Title
 ```
@@ -123,7 +124,7 @@ Upload करते समय "Related video" में पूरी video च�
 भाग 1: [Short 1 का link डालो]
 पूरी video: [पूरी video का link डालो]
 
-🎵 Music: "Bansuri Flute" – poshpony (Pixabay) | Tanpura: sankalp (freesound) | SFX: Pixabay
+🎵 Music: "Bansuri Flute" – poshpony (Pixabay) | Tanpura: "electronic tanpura 3" by sankalp, freesound.org/s/155500, CC BY 4.0 | SFX: Pixabay
 🎙️ AI voices: ElevenLabs | 🎬 AI visuals: Google Flow, Meta AI
 
 #shorts #ShriKrishna #BhagavadGita #GitaGyan #KrishnaVani #Karma #Samatva #श्रीकृष्ण #ManKiTeh
@@ -134,10 +135,7 @@ Upload करते समय "Related video" में पूरी video च�
 
 ## Upload से पहले ज़रूरी
 1. **तीनों videos में** "Altered or synthetic content" → **Yes** चुनो। Visuals और आवाज़ें दोनों AI से बनी हैं।
-2. `[LICENCE]` वाली दो freesound lines: हर sound का licence उसके freesound page पर देखो।
-   - CC0 हो तो credit की ज़रूरत नहीं, line रहने दो या हटा दो।
-   - CC BY हो तो `[LICENCE]` की जगह "CC BY 4.0" (या जो version लिखा हो) लिखो।
-   - CC BY-NC हो तो monetised channel पर नहीं चलेगा। मुझे बताओ, मैं वो sound बदल दूँगा।
+2. Freesound licences checked: tanpura (sankalp) is **CC BY 4.0**, so its credit line must stay in the description. The bell (nahmandub) is **CC0**, so its credit is optional.
 3. Pixabay music पर कभी-कभी गलत Content ID claim आ जाता है। ऐसा हो तो Pixabay के track page के licence से dispute करो।
 4. Order: पहले पूरी video डालो। फिर Short 1, और 1–2 दिन बाद Short 2। Shorts में links भर देना।
 5. Subtitles: `Samatva_v4_hindi.srt` को Hindi subtitles के रूप में upload करो। इससे search में मदद मिलती है।

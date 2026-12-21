@@ -2,8 +2,9 @@
 """YouTube thumbnails for the Samatva v4 film (1280x720 JPG), from clean 4K frames.
 
   python3 -I scripts/thumbnail_v4.py      -> thumbnails/Samatva_thumb_A.jpg, _B.jpg
-A: the man with his phone | Krishna, "हिसाब रखना छोड़ दो"
-B: Krishna close-up, "दिल किसने तोड़ा?"
+A: the man with his silent phone, "दिल किसने तोड़ा?"
+B: the glowing Gita, "हिसाब रखना छोड़ दो"
+Krishna is never on a thumbnail: his reveal stays a surprise for the video.
 """
 import os, subprocess
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -68,36 +69,28 @@ def finish(img, path):
 
 
 def thumb_a():
-    man = crop_to(frame(2, 3.5), 0.52, 700, H, cy=0.45, zoom=1.12)
-    man = ImageEnhance.Brightness(man).enhance(1.15)
-    kr = crop_to(frame(11, 3.0), 0.60, 700, H, cy=0.42, zoom=1.10)
-    kr = ImageEnhance.Brightness(kr).enhance(1.12)
-    img = Image.new("RGB", (W, H))
-    img.paste(man, (0, 0))
-    img.paste(kr, (W - 700, 0), grad(700, H, [(0, 0), (0.17, 255), (1, 255)], horizontal=True))
-    # soft gold light where the two worlds meet
-    glow = Image.new("L", (W, H))
-    ImageDraw.Draw(glow).ellipse((560, 40, 760, 560), fill=110)
-    img.paste(Image.new("RGB", (W, H), (255, 196, 110)), (0, 0), glow.filter(ImageFilter.GaussianBlur(70)))
-    # dark band for the words
+    """the man with his silent phone; no Krishna (he stays a surprise for the video)"""
+    img = crop_to(frame(2, 3.5), 0.56, W, H, cy=0.42, zoom=1.0)
+    img = ImageEnhance.Brightness(img).enhance(1.22)
+    glow = Image.new("L", (W, H))                      # faint warm light on the phone and face
+    ImageDraw.Draw(glow).ellipse((330, 60, 1010, 620), fill=70)
+    img.paste(Image.new("RGB", (W, H), (255, 190, 110)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120)))
     img.paste(Image.new("RGB", (W, H), (6, 6, 22)), (0, 0),
-              grad(W, H, [(0, 0), (0.55, 0), (0.78, 200), (1, 235)]))
+              grad(W, H, [(0, 0), (0.55, 0), (0.78, 205), (1, 238)]))
     d = ImageDraw.Draw(img)
-    d = text(d, (W // 2, 555), "जब अपने ही साथ न दें…", 46, CREAM, "NotoSansDevanagari-Bold.ttf", stroke=2)
-    text(d, (W // 2, 668), "हिसाब रखना छोड़ दो", 104, GOLD, stroke=3, glow=(120, 60, 0), base=img)
+    d = text(d, (W // 2, 560), "मैंने सबके लिए किया… फिर भी", 48, CREAM, "NotoSansDevanagari-Bold.ttf", stroke=2)
+    text(d, (W // 2, 672), "दिल किसने तोड़ा?", 112, GOLD, stroke=3, glow=(120, 60, 0), base=img)
     finish(img, f"{OUT}/Samatva_thumb_A.jpg")
 
 
 def thumb_b():
-    kr = crop_to(frame(12, 3.0), 0.40, W, H, cy=0.45, zoom=1.0)
-    kr = ImageEnhance.Brightness(kr).enhance(1.12)
-    img = kr.copy()
+    """the glowing Gita: the answer is hinted, not shown"""
+    img = crop_to(frame(4, 6.0), 0.42, W, H, cy=0.55, zoom=1.0)
     img.paste(Image.new("RGB", (W, H), (6, 6, 22)), (0, 0),
-              grad(W, H, [(0, 0), (0.50, 0), (0.80, 215), (1, 235)], horizontal=True))
+              grad(W, H, [(0, 0), (0.50, 0), (0.80, 210), (1, 240)]))
     d = ImageDraw.Draw(img)
-    d = text(d, (1050, 250), "दिल किसने", 92, CREAM, stroke=3, anchor="ms")
-    d = text(d, (1050, 370), "तोड़ा?", 120, GOLD, stroke=3, anchor="ms", glow=(120, 60, 0), base=img)
-    text(d, (1050, 470), "श्री कृष्ण का उत्तर", 46, CREAM, "NotoSansDevanagari-Bold.ttf", stroke=2)
+    d = text(d, (W // 2, 560), "जब अपने ही साथ न दें…", 50, CREAM, "NotoSansDevanagari-Bold.ttf", stroke=2)
+    text(d, (W // 2, 672), "हिसाब रखना छोड़ दो", 104, GOLD, stroke=3, glow=(120, 60, 0), base=img)
     finish(img, f"{OUT}/Samatva_thumb_B.jpg")
 
 
